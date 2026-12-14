@@ -1,0 +1,42 @@
+#+TITLE: cl-tui-kit
+cl-tui-kit is a generic, composable Common Lisp toolkit for terminal user interfaces. It turns application state into cell-based off-screen surfaces and lets an application choose how those surfaces are presented.
+
+The pure path does not open a terminal or change terminal state. Terminal-size, raw-mode, ANSI output, and UTF-8 octet handling are explicit integration systems.
+
+* Start here
+| Reader goal                    | Page                                                          |
+|--------------------------------+---------------------------------------------------------------|
+| Render a first surface         | [[file:getting-started.org][Getting Started]]                 |
+| Understand frames and backends | [[file:guide/screen-and-rendering.org][Screen and Rendering]] |
+| Compose geometry and focus     | [[file:guide/layout.org][Layout and Focus]]                   |
+| Build or extend widgets        | [[file:guide/widgets.org][Widgets and Models]]                |
+| Connect input and commands     | [[file:guide/events.org][Events and Keymaps]]                 |
+| Find exported protocols        | [[file:reference/api.org][API Reference]]                     |
+| Audit implemented capabilities | [[file:reference/api.org::*Feature Matrix][Feature Matrix]]   |
+| Understand the boundaries      | [[file:reference/architecture.org][Architecture]]             |
+
+* Rendering flow
+The toolkit keeps application policy outside the rendering pipeline:
+
+#+begin_example
+application state
+        |
+        v
+normalized events and semantic actions
+        |
+        v
+layout, focus, and widgets
+        |
+        v
+off-screen cell surface
+        |
+        v
+backend
+#+end_example
+
+Widgets may return semantic actions such as activate, submit, move, or close. The application decides which side effects, if any, those actions cause.
+
+* Scope
+The toolkit provides cell geometry, text measurement, styles and themes, surfaces, layout allocation, focus trees, normalized events, keymaps, lazy models, widgets, backend protocols, and deterministic test helpers.
+
+It intentionally does not provide a terminal emulator, terminal multiplexer, PTY runtime, shell, process supervisor, scrollback store, or interpretation of arbitrary application output as a terminal screen.

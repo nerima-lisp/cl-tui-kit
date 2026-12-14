@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 <!--
-README.md's Support section asks for exactly these four items. Filling
+README.org's Support section asks for exactly these four items. Filling
 them in is the fastest way to get a fix.
 -->
 

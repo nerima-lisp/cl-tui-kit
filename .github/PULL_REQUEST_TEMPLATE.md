@@ -6,13 +6,13 @@
 
 <!--
 Does this change a stable-tier export (cl-tui-kit/core, /layout, /widgets,
-/ansi, /testing)? If so, it needs a major version bump and a CHANGELOG.md
-entry. Experimental-tier exports (cl-tui-kit/tty, cl-tui-kit/codec) may
+/ansi, /testing)? If so, it needs a major version bump and an entry in the
+GitHub Release description. Experimental-tier exports (cl-tui-kit/tty, cl-tui-kit/codec) may
 change in a minor release. See CONTRIBUTING.md.
 -->
 
 - [ ] No stable-tier export was added, removed, renamed, or changed.
-- [ ] A stable-tier change is documented in `CHANGELOG.md` with a
+- [ ] A stable-tier change is documented in the GitHub Release description with a
       version bump, or this PR is explicitly marked as a breaking change.
 
 ## Checks

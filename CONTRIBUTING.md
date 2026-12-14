@@ -5,9 +5,9 @@ guide covers what a change needs before it can be shared.
 
 ## Before you start
 
-Read [README.md](README.md), in particular the Systems, Development, and
-Design boundaries sections, and [docs/src/project/development.md](docs/src/project/development.md)
-and [docs/src/project/quality-gates.md](docs/src/project/quality-gates.md).
+Read [README.org](README.org), in particular the Systems, Development, and
+Design boundaries sections, and [docs/src/project/development.org](docs/src/project/development.org)
+and [docs/src/project/quality-gates.org](docs/src/project/quality-gates.org).
 Those pages describe the repository layout, the test and coverage runners,
 and the project contracts that documentation and code changes must preserve.
 
@@ -24,8 +24,8 @@ cl-tui-kit's exports are split into two tiers:
 
 Keep protocol boundaries and package exports explicit in `src/package.lisp`.
 If a change touches a public system or protocol, update the relevant page
-under `docs/src` and, for a stable-tier export, note the tier in
-[CHANGELOG.md](CHANGELOG.md).
+under `docs/src` and, for a stable-tier export, record it in the release's
+GitHub Release description.
 
 ## Making a change
 
@@ -35,7 +35,7 @@ under `docs/src` and, for a stable-tier export, note the tier in
    idempotent modifier normalization — keep property generators bounded.
 2. Update the relevant page under `docs/src` when a public system or
    protocol changes, and keep the five navigation sections in
-   `docs/mkdocs.yml` ordered as Home, Getting Started, Guide, Reference, and
+   `docs/orgsite.org` ordered as Home, Getting Started, Guide, Reference, and
    Project.
 3. Preserve the project's boundaries: the core stays independent of
    terminal lifecycle and PTY management; integrations (`cl-tui-kit/tty`,
@@ -59,8 +59,8 @@ repository root:
     nix fmt
 
 `nix flake check` is the behavior and documentation gate; it also builds the
-MkDocs site in strict mode, so a broken navigation link or a page missing
-from `docs/mkdocs.yml` fails the check.
+orgsite documentation in strict mode, so a broken link or a page missing
+from `docs/orgsite.org` fails the check.
 
 The flake declares `x86_64-linux` only. On another host the command prints
 `The check omitted these incompatible systems: x86_64-linux`, runs no checks,
@@ -99,8 +99,9 @@ A change is ready to share once:
 - `paredit inspect check` reports no structural issues on any Common Lisp
   file touched.
 - Any public system or protocol change has matching documentation under
-  `docs/src` and, for a stable-tier export, a `CHANGELOG.md` entry.
+  `docs/src` and, for a stable-tier export, a note in the release's GitHub
+  Release description.
 
 Describe in the PR body which of these were run and how, since a green CI
 run does not by itself show that a coverage run selected a non-empty test
-set or that the MkDocs build actually included the changed page.
+set or that the orgsite build actually included the changed page.

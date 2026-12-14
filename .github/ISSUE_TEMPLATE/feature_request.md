@@ -22,7 +22,7 @@ see CONTRIBUTING.md's API stability tiers section.
 **Design boundaries**
 
 <!--
-README.md's Design boundaries section: applications own domain state, I/O
+README.org's Design boundaries section: applications own domain state, I/O
 side effects, process management, and application policy; widgets render
 state and return semantic actions. Does this proposal keep that split?
 -->

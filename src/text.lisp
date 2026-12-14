@@ -76,7 +76,7 @@ TEXT-UNIT-WIDTH instead."
 
 The grouping covers combining marks, variation selectors, emoji modifiers,
 and common ZWJ sequences.  It intentionally does not claim full Unicode
-grapheme-cluster conformance; see docs/src/guide/text-layout.md."
+grapheme-cluster conformance; see docs/src/guide/text-layout.org."
   (check-type text string)
   (let ((units '())
         (current '())

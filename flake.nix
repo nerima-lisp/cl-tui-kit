@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,6 +67,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-tty-kit,
       cl-concurrent-kit,
@@ -155,12 +162,13 @@
       asd = ./cl-tui-kit.asd;
       root = ./.;
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       meta = {
         description = "A generic, composable Common Lisp terminal UI toolkit";
         homepage = "https://github.com/nerima-lisp/cl-tui-kit";
         license = nixpkgs.lib.licenses.mit;
-        # Matches `systems` above (line 75): claim only what is actually
+        # Matches `systems` above (line 82): claim only what is actually
         # built and checked, not every Unix nixpkgs happens to support.
         platforms = systems;
       };

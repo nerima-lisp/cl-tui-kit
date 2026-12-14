@@ -4,7 +4,7 @@
 
 cl-tui-kit is a rendering and interaction library, not a terminal emulator,
 multiplexer, PTY runtime, or scrollback store (see the Design boundaries
-section of [README.md](README.md)). It has no network stack, no credential
+section of [README.org](README.org)). It has no network stack, no credential
 handling, and no process supervision. The realistic threat surface is
 therefore narrow and concentrated in code that parses or renders data an
 application received from outside its own control:
@@ -39,7 +39,7 @@ vulnerability reporting][ghsa] for this repository
 than opening a public issue. Include the Common Lisp implementation and
 version, the system loaded, the smallest reproducing frame or event
 sequence, and the command that was run — the same information requested for
-an ordinary bug report in README.md's Support section.
+an ordinary bug report in README.org's Support section.
 
 This project is maintained by a single author on a best-effort basis. There
 is no service-level agreement on response time; expect an initial
