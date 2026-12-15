@@ -55,9 +55,10 @@ jobs:
   # falls back to outside Nix (run-tests.lisp:19-26) -- that fallback has no
   # sibling checkouts to find in a fresh CI checkout. Running through Nix
   # sidesteps the problem instead of re-solving it in shell steps.
-  test:
+  check:
     name: nix flake check (${{ matrix.system }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -101,6 +102,7 @@ jobs:
   coverage:
     name: SB-COVER source coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -159,6 +161,7 @@ jobs:
   docs:
     name: nix build .#docs
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -171,7 +174,7 @@ jobs:
       - name: nix build .#docs
         run: nix build .#docs --print-build-logs
 
-  # Exercises the plain-SBCL path README documents (no Nix), which the `test`
+  # Exercises the plain-SBCL path README documents (no Nix), which the `check`
   # job above never touches: cl-nix-forge's mkPackageFlake resolves cl-weave,
   # cl-tty-kit, and the rest as flake inputs, not as sibling checkouts, so a
   # regression in run-tests.lisp's own sibling-discovery fallback
@@ -180,6 +183,7 @@ jobs:
   plain-sbcl:
     name: sbcl --script run-tests.lisp (no Nix)
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - name: Checkout cl-tui-kit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -193,7 +197,7 @@ jobs:
       # `ref:` below is pinned to the commit SHA flake.lock already records
       # for each dependency (every other third-party input in this file is
       # SHA-pinned the same way: actions/checkout and install-nix-action
-      # above). This keeps the plain-SBCL job and the Nix-based `test` job
+      # above). This keeps the plain-SBCL job and the Nix-based `check` job
       # building the exact same source rather than merely the same tag name.
       # The tag is kept in a trailing comment so a human can still read the
       # version; re-derive both by reading flake.lock's `nerima-lisp/<name>`
@@ -223,7 +227,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nerima-lisp/cl-date-kit
-          ref: 5671c20eddb901ecbe9f5d66b59ea92ac97aa411 # v1.0.0
+          ref: c4bad809f913677fe5787bdfd604c2ac42252241 # v1.2.0
           path: cl-date-kit
 
       - name: Checkout cl-concurrent-kit
@@ -237,14 +241,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nerima-lisp/cl-tty-kit
-          ref: add24964a286720baa9e08722f4b611fcefdf22f # v1.6.1
+          ref: c4770c1f01581469839e436cf18c339aa399eb5f # v1.10.0
           path: cl-tty-kit
 
       - name: Checkout cl-weave
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: nerima-lisp/cl-weave
-          ref: 29bba54f1d711b07cc6244990d0ceff0faeec832 # v1.3.0
+          ref: 34cbf0290da43eae92e763e3d88786286f170283 # v1.7.0
           path: cl-weave
 
       # ubuntu-24.04 (not ubuntu-latest, which floats onto the next Ubuntu
@@ -298,6 +302,7 @@ jobs:
   version-consistency:
     name: cl-tui-kit.asd version consistency
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

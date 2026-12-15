@@ -19,7 +19,7 @@
     # lispDerivation graph. This keeps one ASDF source identity per dependency
     # and avoids importing a sibling's unrelated flake inputs.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       flake = false;
     };
 
@@ -27,7 +27,7 @@
     # systems. Their transitive runtime dependencies are listed below as
     # source-only inputs so the packaged registry matches the ASDF graph.
     cl-tty-kit = {
-      url = "github:nerima-lisp/cl-tty-kit/v1.6.1";
+      url = "github:nerima-lisp/cl-tty-kit/v1.10.0";
       flake = false;
     };
     cl-concurrent-kit = {
@@ -39,7 +39,7 @@
       flake = false;
     };
     cl-date-kit = {
-      url = "github:nerima-lisp/cl-date-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-date-kit/v1.2.0";
       flake = false;
     };
     cl-host-kit = {
@@ -81,6 +81,7 @@
     let
       systems = [
         "x86_64-linux"
+        "aarch64-darwin"
       ];
 
       clCodecKit =
