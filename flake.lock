@@ -193,16 +193,16 @@
     "cl-concurrent-kit": {
       "flake": false,
       "locked": {
-        "lastModified": 1785940791,
-        "narHash": "sha256-4ZXzAIMn4x+/zhx+jOW/Vr61oT/lc+PJIWzAE5y2Qsw=",
+        "lastModified": 1794709863,
+        "narHash": "sha256-1+G8BDH/ft/qWjPk01Lxk/GME56mQqEGUDf8S6j1Q30=",
         "owner": "nerima-lisp",
         "repo": "cl-concurrent-kit",
-        "rev": "0ef20d36a0a12800f231172227bd94034611c639",
+        "rev": "a5455090d7b30f06f6206e42c793ae6b0d3e8d55",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
-        "ref": "v0.6.1",
+        "ref": "v0.7.0",
         "repo": "cl-concurrent-kit",
         "type": "github"
       }
